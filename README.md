@@ -14,7 +14,17 @@ npm test           # rules engine tests + 200 simulated full games
 
 Environment variables: `PORT` (default 3000), `BOT_DELAY` ms between computer moves (default 700), `TRICK_PAUSE` ms a finished trick stays on the table (default 1400).
 
-It's one Node process (plain `http` + [`ws`](https://github.com/websockets/ws)) serving the static client in `public/` and a WebSocket at `/ws`. Tables live in memory, so a restart clears them. Any host that runs a long-lived Node process and supports WebSockets works (Render, Fly.io, Railway, a VPS).
+It's one Node process (plain `http` + [`ws`](https://github.com/websockets/ws)) serving the static client in `public/` and a WebSocket at `/ws`. Tables live in memory, so a restart clears them. Any host that runs a long-lived Node process and supports WebSockets works.
+
+## Deploy on Render
+
+`render.yaml` is a Render Blueprint for a free web service.
+
+1. Sign in at [render.com](https://render.com) with GitHub.
+2. **New → Blueprint**, pick this repository, and apply. Render runs `npm ci`, starts `npm start`, and checks `/healthz`.
+3. Open the `onrender.com` URL it gives you. Pushes to the default branch redeploy automatically.
+
+On the free plan the service sleeps after about 15 minutes with no traffic and takes up to a minute to wake on the next visit. Tables live in memory, so a sleep or redeploy clears any game in progress.
 
 ## Rules
 
