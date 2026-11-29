@@ -47,11 +47,11 @@
   let showLastUntil = 0;
   let lastTrickTimer = null;
 
-  $('name').value = store.get('chieftain:name') || '';
+  $('name').value = store.get('caesar:name') || '';
 
   function myName() {
-    const n = $('name').value.trim() || store.get('chieftain:name') || '';
-    if (n) store.set('chieftain:name', n);
+    const n = $('name').value.trim() || store.get('caesar:name') || '';
+    if (n) store.set('caesar:name', n);
     return n || 'Player';
   }
 
@@ -71,7 +71,7 @@
     ws.onclose = () => {
       if (!wantTable) return;
       const delay = Math.min(8000, 500 * 2 ** retry++);
-      setTimeout(() => connect(() => send({ type: 'join', tableId: wantTable, name: myName(), token: store.get('chieftain:token:' + wantTable) })), delay);
+      setTimeout(() => connect(() => send({ type: 'join', tableId: wantTable, name: myName(), token: store.get('caesar:token:' + wantTable) })), delay);
     };
   }
 
@@ -90,7 +90,7 @@
     if (m.type === 'joined') {
       tableId = m.tableId;
       wantTable = m.tableId;
-      store.set('chieftain:token:' + m.tableId, m.token);
+      store.set('caesar:token:' + m.tableId, m.token);
       if (location.pathname !== '/t/' + m.tableId) history.pushState(null, '', '/t/' + m.tableId);
       $('lobby').classList.add('hidden');
       $('table').classList.remove('hidden');
@@ -119,7 +119,7 @@
     const id = $('joinId').value.trim().toUpperCase();
     if (!id) return ($('lobbyError').textContent = 'Enter a table ID.');
     $('lobbyError').textContent = '';
-    send({ type: 'join', tableId: id, name: myName(), token: store.get('chieftain:token:' + id) });
+    send({ type: 'join', tableId: id, name: myName(), token: store.get('caesar:token:' + id) });
   };
   $('joinId').oninput = (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
   $('leaveBtn').onclick = () => {
@@ -148,8 +148,8 @@
   if (deep) {
     const id = deep[1].toUpperCase();
     $('joinId').value = id;
-    const token = store.get('chieftain:token:' + id);
-    if (token || store.get('chieftain:name')) send({ type: 'join', tableId: id, name: myName(), token });
+    const token = store.get('caesar:token:' + id);
+    if (token || store.get('caesar:name')) send({ type: 'join', tableId: id, name: myName(), token });
   }
 
   // ---------- Rendering ----------
@@ -180,7 +180,7 @@
     const you = state.you;
     const pos = (seat) => (you >= 0 ? (seat - you + 4) % 4 : seat);
     $('copyId').textContent = state.tableId;
-    document.title = `Chieftain · ${state.tableId}`;
+    document.title = `Caesar · ${state.tableId}`;
 
     // Scoreboard
     const scores = g ? g.scores : [0, 0];

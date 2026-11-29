@@ -295,7 +295,7 @@ setInterval(() => {
 }, 30000).unref();
 
 if (require.main === module) {
-  server.listen(PORT, () => console.log(`Chieftain listening on http://localhost:${PORT}`));
+  server.listen(PORT, () => console.log(`Caesar listening on http://localhost:${PORT}`));
 }
 
 module.exports = { server, tables };

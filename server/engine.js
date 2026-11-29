@@ -1,5 +1,5 @@
 'use strict';
-// Chieftain rules engine. Pure state + functions, no I/O.
+// Caesar rules engine. Pure state + functions, no I/O.
 //
 // Seats 0..3 sit clockwise. Seats 0 & 2 are Team 0, seats 1 & 3 are Team 1.
 // Cards are strings like "AH", "10S", "5H", "3S".

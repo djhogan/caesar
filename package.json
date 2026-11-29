@@ -1,7 +1,7 @@
 {
-  "name": "chieftain",
+  "name": "caesar",
   "version": "1.0.0",
-  "description": "Chieftain: a real-time, four-player partnership trick-taking card game for the browser.",
+  "description": "Caesar: a real-time, four-player partnership trick-taking card game for the browser.",
   "main": "server/index.js",
   "private": true,
   "scripts": {

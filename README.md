@@ -1,4 +1,4 @@
-# Chieftain
+# Caesar
 
 A real-time, four-player partnership trick-taking card game from the Canadian prairies, played in the browser.
 
