@@ -1,0 +1,16 @@
+{
+  "name": "caesar",
+  "version": "1.0.0",
+  "description": "Caesar: a real-time, four-player partnership trick-taking card game for the browser.",
+  "main": "server/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

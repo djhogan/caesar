@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caesar</title>
+  <meta name="description" content="Caesar: a four-player partnership trick-taking card game from the prairies. Play online with friends.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <section id="lobby" class="screen">
+      <div class="lobby-card">
+        <div class="brand">
+          <svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><use href="/favicon.svg#crest"/></svg>
+          <h1>Caesar</h1>
+          <p class="tag">A prairie trick-taking card game. Four players, two partnerships, first team to 52.</p>
+        </div>
+        <label class="field">Your name
+          <input id="name" maxlength="20" autocomplete="nickname" placeholder="e.g. Marg">
+        </label>
+        <button id="createBtn" class="primary big">Create a table</button>
+        <div class="divider"><span>or join one</span></div>
+        <form id="joinForm" class="join-row">
+          <input id="joinId" maxlength="6" placeholder="TABLE ID" autocapitalize="characters" spellcheck="false" aria-label="Table ID">
+          <button type="submit" class="big">Join</button>
+        </form>
+        <p id="lobbyError" class="error" role="alert"></p>
+        <details class="rules">
+          <summary>How to play</summary>
+          <div id="rulesText"></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="table" class="screen hidden">
+      <header class="topbar">
+        <div class="tid">
+          <span class="label">Table</span>
+          <button id="copyId" class="idchip" title="Copy invite link"></button>
+        </div>
+        <div class="scoreboard" id="scoreboard"></div>
+        <div class="contract" id="contract"></div>
+        <div class="top-actions">
+          <button id="rulesBtn" class="ghost" title="Rules">?</button>
+          <button id="leaveBtn" class="ghost">Leave</button>
+        </div>
+      </header>
+      <main class="felt">
+        <div class="seat seat-top" data-pos="2"></div>
+        <div class="seat seat-left" data-pos="1"></div>
+        <div class="seat seat-right" data-pos="3"></div>
+        <div class="center">
+          <div class="trick" id="trick"></div>
+          <div class="panel" id="panel"></div>
+        </div>
+        <div class="seat seat-bottom" data-pos="0"></div>
+      </main>
+      <div class="hand" id="hand"></div>
+      <aside class="chat" id="chat">
+        <div class="chat-log" id="chatLog"></div>
+        <form id="chatForm"><input id="chatInput" maxlength="300" placeholder="Say something…" aria-label="Chat message"></form>
+      </aside>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="rulesDialog"><div id="rulesText2"></div><form method="dialog"><button class="primary">Got it</button></form></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
